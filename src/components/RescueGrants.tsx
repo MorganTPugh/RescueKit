@@ -582,6 +582,7 @@ export function RescueGrants() {
   // SEARCH & FILTER
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [categoryFilter, setCategoryFilter] = useState<string>('All');
+  const [expandedGrants, setExpandedGrants] = useState<string[]>([]);
 
   // GRID CHECKLIST STATE
   const [checkedDocs, setCheckedDocs] = useState<Record<string, boolean>>(() => {
@@ -657,6 +658,10 @@ export function RescueGrants() {
 
   const toggleDoc = (id: string) => setCheckedDocs(prev => ({ ...prev, [id]: !prev[id] }));
   const toggleAudit = (id: string) => setCheckedAudits(prev => ({ ...prev, [id]: !prev[id] }));
+
+  const toggleGrantDetails = (id: string) => {
+    setExpandedGrants(prev => prev.includes(id) ? prev.filter(g => g !== id) : [...prev, id]);
+  };
 
   const toggleStep = (idx: number) => {
     setOpenSteps(prev => prev.includes(idx) ? prev.filter(i => i !== idx) : [...prev, idx]);
@@ -1081,77 +1086,87 @@ export function RescueGrants() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredGrants.map(grant => (
-              <div key={grant.id} className="border border-sky-100 hover:border-indigo-200 rounded-2xl p-5 bg-white transition-all shadow-xs hover:shadow-sm duration-200 flex flex-col justify-between">
-                <div>
-                  <div className="flex justify-between items-start gap-2 mb-2">
-                    <div className="flex flex-wrap gap-1.5 items-center">
-                      <span className="inline-block bg-sky-50 text-indigo-700 border border-sky-100 rounded-full px-2.5 py-0.5 text-[9px] font-black uppercase tracking-wider">
-                        {grant.category}
-                      </span>
-                      <span className="inline-block bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-full px-2 py-0.5 text-[8.5px] font-black uppercase tracking-wider">
-                        ✓ Verified November 2026
+            {filteredGrants.map(grant => {
+              const expired = isDeadlinePassed(grant.deadline);
+              const isExpanded = expandedGrants.includes(grant.id);
+
+              return (
+                <div key={grant.id} className="border border-sky-100 hover:border-indigo-200 rounded-2xl p-5 bg-white transition-all shadow-xs hover:shadow-sm duration-200 flex flex-col justify-between">
+                  <div>
+                    <div className="flex justify-between items-start gap-3">
+                      <div className="min-w-0">
+                        <h3 className="font-extrabold text-slate-800 text-sm leading-tight truncate">{grant.provider}</h3>
+                        <h4 className="font-bold text-indigo-600 text-xs mt-0.5 leading-snug">{grant.name}</h4>
+                      </div>
+                      <span className="text-emerald-600 font-black text-sm tracking-tight flex items-center gap-0.5 shrink-0">
+                        <DollarSign className="w-4 h-4 text-emerald-500 shrink-0" />
+                        Up to {grant.maxAmount}
                       </span>
                     </div>
-                    <span className="text-emerald-600 font-black text-sm tracking-tight flex items-center gap-0.5 shrink-0">
-                      <DollarSign className="w-4 h-4 text-emerald-500 shrink-0" />
-                      Up to {grant.maxAmount}
-                    </span>
-                  </div>
 
-                  <h3 className="font-extrabold text-slate-800 text-sm leading-tight">{grant.provider}</h3>
-                  <h4 className="font-bold text-indigo-600 text-xs mt-0.5">{grant.name}</h4>
-                  <p className="text-[12px] text-stone-500 font-medium leading-relaxed mt-3 mb-4">{grant.description}</p>
-
-                  <div className="bg-slate-50 p-3 rounded-xl border border-slate-100/80 mb-4">
-                    <span className="text-[9px] font-bold text-slate-400 block mb-1.5">RECOMMENDED ATTACHMENTS</span>
-                    <div className="flex flex-wrap gap-1">
-                      {grant.requirements.map((req, i) => (
-                        <span key={i} className="text-[9px] font-bold bg-white border text-stone-600 px-2 py-0.5 rounded-lg">
-                          📎 {req}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-100 pt-3 mt-1.5">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`text-[11px] font-black flex items-center gap-1 shrink-0 ${isDeadlinePassed(grant.deadline) ? 'text-slate-400 line-through' : 'text-rose-500'}`}>
-                        <Calendar className="w-3.5 h-3.5 shrink-0" />
-                        Deadline: {grant.deadline}
+                    <div className="flex items-center gap-1.5 mt-2 text-[11px] font-bold flex-wrap">
+                      <span className="text-indigo-500">{grant.category}</span>
+                      <span className="text-slate-300">·</span>
+                      <span className={`flex items-center gap-1 ${expired ? 'text-slate-400 line-through' : 'text-rose-500'}`}>
+                        <Calendar className="w-3 h-3 shrink-0" />
+                        {grant.deadline}
                       </span>
-                      {isDeadlinePassed(grant.deadline) && (
-                        <span className="inline-flex items-center gap-0.5 bg-rose-100 text-rose-700 border border-rose-200 text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full">
-                          Deadline Passed
-                        </span>
-                      )}
+                      {expired && <span className="text-rose-500 normal-case">(passed)</span>}
                     </div>
-                    <span className="text-[9px] text-amber-700 font-bold block">
-                      ⚠ Always click Apply Online to verify current deadline.
-                    </span>
+
+                    {isExpanded && (
+                      <div className="mt-4 space-y-4">
+                        <p className="text-[12px] text-stone-500 font-medium leading-relaxed">{grant.description}</p>
+
+                        <div className="bg-slate-50 p-3 rounded-xl border border-slate-100/80">
+                          <span className="text-[9px] font-bold text-slate-400 block mb-1.5">RECOMMENDED ATTACHMENTS</span>
+                          <div className="flex flex-wrap gap-1">
+                            {grant.requirements.map((req, i) => (
+                              <span key={i} className="text-[9px] font-bold bg-white border text-stone-600 px-2 py-0.5 rounded-lg">
+                                📎 {req}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <p className="text-[9px] text-amber-700 font-bold">
+                          ⚠ Always click Apply Online to verify current deadline.
+                        </p>
+                      </div>
+                    )}
                   </div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <a
-                      href={grant.applyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="no-underline inline-flex items-center gap-1 cursor-pointer text-[11px] font-black bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-600 hover:text-white rounded-xl px-3 py-1.5 transition-all shrink-0"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" /> Apply Online
-                    </a>
+
+                  <div className="flex items-center justify-between gap-3 border-t border-slate-100 pt-3 mt-3">
                     <button
                       type="button"
-                      onClick={() => handleTrackAutomatic(grant)}
-                      className="cursor-pointer text-[11px] font-black bg-indigo-50 border border-indigo-100 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-xl px-3 py-1.5 transition-all flex items-center gap-1 shrink-0"
+                      onClick={() => toggleGrantDetails(grant.id)}
+                      aria-expanded={isExpanded}
+                      className="cursor-pointer text-[11px] font-black text-indigo-600 hover:text-indigo-800 flex items-center gap-1 shrink-0"
                     >
-                      <Plus className="w-3.5 h-3.5" /> Track It
+                      {isExpanded ? 'Hide details' : 'View details'}
+                      <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
                     </button>
+                    <div className="flex items-center gap-2 flex-wrap justify-end">
+                      <a
+                        href={grant.applyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="no-underline inline-flex items-center gap-1 cursor-pointer text-[11px] font-black bg-emerald-50 border border-emerald-200 text-emerald-800 hover:bg-emerald-600 hover:text-white rounded-xl px-3 py-1.5 transition-all shrink-0"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" /> Apply Online
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => handleTrackAutomatic(grant)}
+                        className="cursor-pointer text-[11px] font-black bg-indigo-50 border border-indigo-100 text-indigo-700 hover:bg-indigo-600 hover:text-white rounded-xl px-3 py-1.5 transition-all flex items-center gap-1 shrink-0"
+                      >
+                        <Plus className="w-3.5 h-3.5" /> Track It
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             {filteredGrants.length === 0 && (
               <div className="col-span-1 md:col-span-2 text-center py-12 border border-dashed rounded-3xl bg-slate-50 p-6">
