@@ -41,20 +41,20 @@ const CONST_GRANTS: Grant[] = [
     provider: 'Petco Love',
     name: 'Love Stories Grant (Adoption Stories Campaign)',
     maxAmount: '$100,000',
-    deadline: 'October 31, 2026',
+    deadline: 'Opens ~September 2027',
     category: 'General Operations',
-    description: 'Petco Love\'s annual adoption-story campaign — submit a real adopter\'s story for a chance at grants up to $100,000, plus additional People\'s Choice awards of $5,000-$25,000 voted on by the public.',
+    description: 'Petco Love\'s annual adoption-story campaign — submit a real adopter\'s story for a chance at grants up to $100,000, plus additional People\'s Choice awards voted on by the public. The 2026 window closed in October; the 2027 submission dates haven\'t been posted yet.',
     requirements: ['501(c)(3) or municipal shelter status', 'Real adopter story submission with photos', 'Active Petco Love Partner Portal profile'],
-    applyUrl: 'https://petcolove.org/shelter-partners/grants/'
+    applyUrl: 'https://petcolove.org/adopt/love-stories/'
   },
   {
     id: 'g_gray_muzzle',
     provider: 'The Grey Muzzle Organization',
     name: 'Senior Dog Well-Being Grant Cycle',
-    maxAmount: '$10,000',
-    deadline: 'March 16, 2027',
+    maxAmount: '$25,000',
+    deadline: 'Mid-March 2027 (opens mid-February)',
     category: 'Veterinary & Seniors',
-    description: 'The 2026-2027 Senior Dog Grant Cycle funds programs that measurably improve well-being outcomes for at-risk senior dogs, building a national evidence base for what actually works in senior dog care.',
+    description: 'The annual Senior Dog Grant Cycle funds programs that measurably improve well-being outcomes for at-risk senior dogs, building a national evidence base for what actually works in senior dog care. The 2026-2027 window has closed; the next cycle typically opens mid-February and closes mid-March.',
     requirements: ['501(c)(3) determination status', 'Program targeting senior dog well-being outcomes', 'Baseline and outcome metrics for evaluation'],
     applyUrl: 'https://www.greymuzzle.org/grants/about-grey-muzzle-grants'
   },
@@ -96,9 +96,9 @@ const CONST_GRANTS: Grant[] = [
     provider: 'Banfield Foundation',
     name: 'Community Care Grant (Access to Veterinary Care)',
     maxAmount: '$15,000',
-    deadline: 'October 1, 2026',
+    deadline: 'Rolling',
     category: 'Veterinary & Seniors',
-    description: 'Quarterly funding that helps nonprofits and government agencies subsidize veterinary bills — medications, vaccines, and medical supplies — for owned pets whose families can\'t otherwise afford care.',
+    description: 'Quarterly funding that helps nonprofits and government agencies subsidize veterinary bills — medications, vaccines, and medical supplies — for owned pets whose families can\'t otherwise afford care. The October 2026 window has closed; the next quarterly review is January 2027.',
     requirements: ['501(c)(3) nonprofit or government agency', 'Program directly subsidizes owned-pet veterinary costs', 'Applications reviewed quarterly (Jan / Apr / Jul / Oct)'],
     applyUrl: 'https://www.banfieldfoundation.org/Banfield-Foundation-Grant-Programs'
   },
@@ -107,9 +107,9 @@ const CONST_GRANTS: Grant[] = [
     provider: 'Best Friends & Rachael Ray Foundation',
     name: 'Rachael Ray Save Them All Grants',
     maxAmount: '$50,000',
-    deadline: 'September 17, 2026',
+    deadline: 'Letter of Interest window closed; next opens ~Fall 2027',
     category: 'General Operations',
-    description: 'Funds lifesaving projects — intake prevention, medical care, and shelter enrichment — for U.S. shelters, rescue groups, and welfare organizations working to close a lifesaving gap (target shelter below a 90% save rate).',
+    description: 'Funds lifesaving projects — intake prevention, medical care, and shelter enrichment — for U.S. shelters, rescue groups, and welfare organizations working to close a lifesaving gap (target shelter below a 90% save rate). The 2027 grant cycle\'s Letter of Interest window has already closed, with contracts starting January 2027 — watch for the next LOI window to open.',
     requirements: ['Best Friends Network Partner status', 'Target shelter has a lifesaving gap (below 90% save rate)', 'Letter of Interest before full application'],
     applyUrl: 'https://bestfriends.org/network/partner-perk/rachael-ray-save-them-all-grants'
   },
@@ -140,11 +140,33 @@ const CONST_GRANTS: Grant[] = [
     provider: 'PetSmart Charities',
     name: 'Adoption Growth Grant',
     maxAmount: '$75,000',
-    deadline: 'Rolling',
+    deadline: 'Opens September 2027',
     category: 'General Operations',
-    description: 'Funds in-store adoption programs hosted at PetSmart locations, helping approved Adoption Partners expand adoption event capacity and get more pets into loving homes.',
+    description: 'Funds in-store adoption programs hosted at PetSmart locations, helping approved Adoption Partners expand adoption event capacity and get more pets into loving homes. Does not cover vehicle purchases, capital campaigns, or veterinary care.',
     requirements: ['Approved PetSmart Charities Adoption Partner', 'In-store adoption program at a PetSmart location', 'Adoption outcome tracking data'],
     applyUrl: 'https://petsmartcharities.org/pro/grants'
+  },
+  {
+    id: 'g_american_humane_second_chance',
+    provider: 'American Humane',
+    name: 'Second Chance Fund Grant',
+    maxAmount: '$2,000',
+    deadline: 'Rolling',
+    category: 'Veterinary & Seniors',
+    description: 'Case-by-case reimbursement for emergency and specialty veterinary care for animals in the custody of a shelter or rescue after cruelty, neglect, or abandonment, so a treatable animal isn\'t euthanized for lack of funds.',
+    requirements: ['Public or private animal sheltering/rescue agency', 'Animal is a documented cruelty, neglect, or abandonment case', 'Itemized emergency or specialty vet estimate'],
+    applyUrl: 'https://www.americanhumane.org/what-we-do/rescue-and-protect/second-chance-grants/'
+  },
+  {
+    id: 'g_pedigree_foundation',
+    provider: 'PEDIGREE Foundation',
+    name: 'Annual Grant Cycle (Program Development & DOGS RULE.® Grants)',
+    maxAmount: '$50,000',
+    deadline: 'Opens ~Spring 2027',
+    category: 'General Operations',
+    description: 'Distributes over $1 million annually to dog shelters and rescues. Program Development grants fund foster, transport, matching, and behavior work; DOGS RULE.® grants award up to $50,000/year for two years to new, innovative programs that could become a model for other shelters.',
+    requirements: ['501(c)(3) dog shelter or rescue organization', 'Project directly increases dog adoptions', 'New/innovative program for the DOGS RULE.® track'],
+    applyUrl: 'https://www.pedigreefoundation.org/shelters-grant/'
   }
 ];
 
@@ -606,7 +628,7 @@ export function RescueGrants() {
     try {
       const saved = localStorage.getItem('rescuekit_tracked_grants');
       return saved ? JSON.parse(saved) : [
-        { id: 'tr_1', grantName: 'Petco Love — Love Stories Grant', fundingTarget: '$25,000', deadline: 'October 31, 2026', status: 'Drafting', notes: 'Working on getting an adopter\'s story and photos together.' }
+        { id: 'tr_1', grantName: 'Petco Love — Love Stories Grant', fundingTarget: '$25,000', deadline: 'Opens ~September 2027', status: 'Drafting', notes: 'Working on getting an adopter\'s story and photos together.' }
       ];
     } catch { return []; }
   });
@@ -1027,7 +1049,7 @@ export function RescueGrants() {
             <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div className="text-xs text-amber-950 leading-relaxed font-semibold">
               <span className="font-extrabold block text-slate-900 mb-0.5">Verify guidelines directly at funder portals before drafting</span>
-              This directory was verified as of <span className="text-indigo-700 font-black">August 2026</span>. Deadlines, geographic jurisdictions, and allowable expenses can change unexpectedly. Always click <span className="text-emerald-800 font-bold">Apply Online</span> to confirm real-time criteria.
+              This directory was verified as of <span className="text-indigo-700 font-black">November 2026</span>. Deadlines, geographic jurisdictions, and allowable expenses can change unexpectedly. Always click <span className="text-emerald-800 font-bold">Apply Online</span> to confirm real-time criteria.
             </div>
           </div>
 
@@ -1068,7 +1090,7 @@ export function RescueGrants() {
                         {grant.category}
                       </span>
                       <span className="inline-block bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-full px-2 py-0.5 text-[8.5px] font-black uppercase tracking-wider">
-                        ✓ Verified August 2026
+                        ✓ Verified November 2026
                       </span>
                     </div>
                     <span className="text-emerald-600 font-black text-sm tracking-tight flex items-center gap-0.5 shrink-0">
