@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Document, 
   Packer, 
@@ -24,7 +24,6 @@ import {
   MapPin,
   Globe,
   Sparkles,
-  Info,
   ChevronRight,
   Eye,
   Sliders,
@@ -142,7 +141,7 @@ const FORM_TEMPLATES: FormTemplate[] = [
   {
     id: 'adoption-app',
     title: 'Pet Adoption Application',
-    description: 'Adoption application for potential adopters to complete before taking an animal home.',
+    description: 'Standard questionnaire for screening potential adopters.',
     notice: [
       'This application remains the property of the rescue organization.',
       'The organization reserves the right to refuse adoption to anyone and bases all decisions solely on the animal’s best interest.'
@@ -1494,13 +1493,27 @@ export function RescueForms() {
   const isSurrenderActive = activeTab === 'cat-surrender' || activeTab === 'dog-surrender';
   const isIntakeActive = activeTab === 'cat-intake' || activeTab === 'dog-intake';
 
-  // Rescue details state
-  const [rescueName, setRescueName] = useState<string>('');
-  const [rescueWebsite, setRescueWebsite] = useState<string>('');
-  const [rescuePhone, setRescuePhone] = useState<string>('');
-  const [rescueEmail, setRescueEmail] = useState<string>('');
-  const [rescueLocation, setRescueLocation] = useState<string>('');
-  
+  // Rescue details state — restored from localStorage so branding only has to be typed once
+  const savedBranding = (() => {
+    try {
+      const saved = localStorage.getItem('rescuekit_rescue_branding');
+      return saved ? JSON.parse(saved) : {};
+    } catch { return {}; }
+  })();
+  const [rescueName, setRescueName] = useState<string>(savedBranding.rescueName || '');
+  const [rescueWebsite, setRescueWebsite] = useState<string>(savedBranding.rescueWebsite || '');
+  const [rescuePhone, setRescuePhone] = useState<string>(savedBranding.rescuePhone || '');
+  const [rescueEmail, setRescueEmail] = useState<string>(savedBranding.rescueEmail || '');
+  const [rescueLocation, setRescueLocation] = useState<string>(savedBranding.rescueLocation || '');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('rescuekit_rescue_branding', JSON.stringify({
+        rescueName, rescueWebsite, rescuePhone, rescueEmail, rescueLocation
+      }));
+    } catch {}
+  }, [rescueName, rescueWebsite, rescuePhone, rescueEmail, rescueLocation]);
+
   // Customization styling state
   const [selectedEmoji, setSelectedEmoji] = useState<string>('paw');
   const [selectedColor, setSelectedColor] = useState<string>('indigo');
@@ -1509,7 +1522,6 @@ export function RescueForms() {
   const [mobileMode, setMobileMode] = useState<'edit' | 'preview'>('edit');
   const [customNote, setCustomNote] = useState<string>('');
   const [showFullscreenPreview, setShowFullscreenPreview] = useState(false);
-  const [showPrintTips, setShowPrintTips] = useState<boolean>(true);
 
   const activeTemplate = FORM_TEMPLATES.find(t => t.id === activeTab) || FORM_TEMPLATES[0];
   const activeTheme = THEME_PALETTES[selectedColor] || THEME_PALETTES.indigo;
@@ -1921,7 +1933,7 @@ export function RescueForms() {
             Rescue Starter Forms & Contracts
           </h1>
           <p className="text-sm text-sky-800 font-bold mt-1.5">
-            Download editable Word documents or customized PDFs to coordinate adoptions, fosters, agreements, and medical records.
+            Customize and download ready-to-use adoption, foster, and intake forms as Word docs or PDFs.
           </p>
         </div>
       </div>
@@ -1963,7 +1975,7 @@ export function RescueForms() {
             <span className="text-xl">🎨</span>
             <div>
               <h3 className="text-sm font-black text-slate-800 uppercase tracking-wider">Rescue Branding</h3>
-              <p className="text-[10.5px] text-slate-400 font-semibold mt-0.5">Customize fields to brand your documents</p>
+              <p className="text-[10.5px] text-slate-400 font-semibold mt-0.5">Auto-fills onto your forms</p>
             </div>
           </div>
 
@@ -1974,8 +1986,7 @@ export function RescueForms() {
                 type="text"
                 value={rescueName}
                 onChange={(e) => setRescueName(e.target.value)}
-                placeholder="e.g. Hopeful Tails Animal Rescue"
-                className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800"
+                className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800 placeholder:text-slate-400 placeholder:font-medium"
               />
             </div>
 
@@ -1985,8 +1996,8 @@ export function RescueForms() {
                 type="text"
                 value={rescueWebsite}
                 onChange={(e) => setRescueWebsite(e.target.value)}
-                placeholder="e.g. www.hopefultails.org"
-                className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800"
+                placeholder="www.hopefultails.org"
+                className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800 placeholder:text-slate-400 placeholder:font-medium"
               />
             </div>
 
@@ -1997,8 +2008,8 @@ export function RescueForms() {
                   type="text"
                   value={rescuePhone}
                   onChange={(e) => setRescuePhone(e.target.value)}
-                  placeholder="e.g. (555) 123-4567"
-                  className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800"
+                  placeholder="(555) 123-4567"
+                  className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800 placeholder:text-slate-400 placeholder:font-medium"
                 />
               </div>
               <div>
@@ -2007,8 +2018,7 @@ export function RescueForms() {
                   type="email"
                   value={rescueEmail}
                   onChange={(e) => setRescueEmail(e.target.value)}
-                  placeholder="e.g. info@hopefultails.org"
-                  className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800"
+                  className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800 placeholder:text-slate-400 placeholder:font-medium"
                 />
               </div>
             </div>
@@ -2019,8 +2029,8 @@ export function RescueForms() {
                 type="text"
                 value={rescueLocation}
                 onChange={(e) => setRescueLocation(e.target.value)}
-                placeholder="e.g. Los Angeles, CA"
-                className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800"
+                placeholder="Los Angeles, CA"
+                className="w-full text-xs font-semibold px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:border-sky-500 focus:bg-white transition-all text-slate-800 placeholder:text-slate-400 placeholder:font-medium"
               />
             </div>
 
@@ -2331,54 +2341,28 @@ export function RescueForms() {
               <Maximize2 className="w-3.5 h-3.5" />
               <span>Expand Preview</span>
             </button>
-            <button
-              onClick={handlePrint}
-              className="cursor-pointer bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 font-sans transition-all active:scale-95 border border-sky-200"
-            >
-              <Printer className="w-3.5 h-3.5" />
-              <span>Print / Save PDF</span>
-            </button>
-            <button
-              onClick={handleDownloadDocx}
-              className={`cursor-pointer text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 font-sans transition-all active:scale-95 ${activeTheme.primary}`}
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download .docx</span>
-            </button>
+            <div className="flex flex-col items-center gap-1">
+              <button
+                onClick={handlePrint}
+                className="cursor-pointer bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5 font-sans transition-all active:scale-95 border border-sky-200"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>Print / Save PDF</span>
+              </button>
+              <span className="text-[9.5px] text-slate-400 font-bold">Ready-to-use as-is</span>
+            </div>
+            <div className="flex flex-col items-center gap-1">
+              <button
+                onClick={handleDownloadDocx}
+                className={`cursor-pointer text-white font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 font-sans transition-all active:scale-95 ${activeTheme.primary}`}
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download .docx</span>
+              </button>
+              <span className="text-[9.5px] text-slate-400 font-bold">Best for editing legal terms</span>
+            </div>
           </div>
         </div>
-
-        {/* COLLAPSIBLE PRINT & EDIT TIPS */}
-        {showPrintTips ? (
-          <div className="no-print bg-sky-50 border border-sky-200/60 p-5 rounded-2xl flex items-start gap-4 transition-all relative">
-            <div className="bg-sky-100 p-2 rounded-xl text-sky-700 shrink-0">
-              <Info className="w-5 h-5" />
-            </div>
-            <div className="space-y-1 pr-8">
-              <h4 className="text-xs font-black text-sky-900 uppercase tracking-wider">How editing & printing works</h4>
-              <p className="text-[11.5px] leading-relaxed text-sky-950/80 font-medium">
-                Rescues typically need to add customized clauses or terms. We recommend downloading as a DOCX (Word Document) first so you can open it in Word or Google Docs and tailor any specific legal text. For instant physical copies, click Print / Save PDF and choose "Save to PDF" or send to your printer.
-              </p>
-            </div>
-            <button
-              onClick={() => setShowPrintTips(false)}
-              className="absolute top-4 right-4 text-sky-700/60 hover:text-sky-900 hover:bg-sky-100 p-1.5 rounded-lg transition-all"
-              title="Hide tips"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        ) : (
-          <div className="no-print flex justify-end">
-            <button
-              onClick={() => setShowPrintTips(true)}
-              className="cursor-pointer text-[10px] font-black text-sky-700 hover:text-sky-900 uppercase tracking-wider flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 border border-sky-200/60 px-3.5 py-2 rounded-xl transition-all"
-            >
-              <Info className="w-3.5 h-3.5" />
-              <span>Show Print & Edit Tips</span>
-            </button>
-          </div>
-        )}
 
         {/* PAPER LIVE PREVIEW CANVAS — paginated pages */}
         {(() => {
