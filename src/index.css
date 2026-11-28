@@ -6,6 +6,14 @@
   color: #082f49;
 }
 
+/* The sticky header shrinks on scroll (see `scrolled` state in App.tsx), which
+   changes layout height right above the fold. Without this, the browser's
+   scroll-anchoring feature "corrects" the scroll position to compensate for
+   that shift, producing a visible bob/snap right at the collapse threshold. */
+html {
+  overflow-anchor: none;
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
