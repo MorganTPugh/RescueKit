@@ -1397,7 +1397,7 @@ export const RescueNeedsFlyers: React.FC = () => {
       <div className="col-span-full bg-gradient-to-r from-sky-50 via-blue-50/50 to-sky-50/40 border border-sky-200/70 p-6 rounded-3xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="relative z-10">
           <h1 className="text-[22.8px] md:text-[34.2px] font-black text-slate-900 tracking-tight font-fraunces">
-            Make Flyers for Every Rescue Need
+            Make Flyers for Your Rescue's Needs
           </h1>
           <p className="text-sm text-sky-800/80 font-semibold mt-1.5">
             Design digital and printable flyers for donations, fosters, volunteers, or events — in minutes.
