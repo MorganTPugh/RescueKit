@@ -167,6 +167,116 @@ const CONST_GRANTS: Grant[] = [
     description: 'Distributes over $1 million annually to dog shelters and rescues. Program Development grants fund foster, transport, matching, and behavior work; DOGS RULE.® grants award up to $50,000/year for two years to new, innovative programs that could become a model for other shelters.',
     requirements: ['501(c)(3) dog shelter or rescue organization', 'Project directly increases dog adoptions', 'New/innovative program for the DOGS RULE.® track'],
     applyUrl: 'https://www.pedigreefoundation.org/shelters-grant/'
+  },
+  {
+    id: 'g_petco_love_awo',
+    provider: 'Petco Love',
+    name: 'Animal Welfare Organizations Grant',
+    maxAmount: '$100,000',
+    deadline: 'Opens ~February 2027',
+    category: 'General Operations',
+    description: 'Petco Love\'s primary annual grant cycle for organizations whose core mission is sheltering and adoptions — separate from the Love Stories campaign above. The 2026 window has closed; confirm the exact 2027 dates and award cap on the Partner Portal.',
+    requirements: ['501(c)(3) or municipal shelter status', 'Core mission is sheltering, adoption, or spay/neuter', 'Active Petco Love Partner Portal profile'],
+    applyUrl: 'https://petcolove.org/shelter-partners/grants/'
+  },
+  {
+    id: 'g_rachael_ray_no_kill_excellence',
+    provider: 'Best Friends & Rachael Ray Foundation',
+    name: 'Rachael Ray No-Kill Excellence Grants',
+    maxAmount: '$60,000',
+    deadline: 'Letter of Interest window closed; next opens ~Fall 2027',
+    category: 'General Operations',
+    description: 'A second Rachael Ray track, separate from Save Them All — funds scalable programs that help Best Friends Network partners reach or sustain a 90%+ save rate, for other network partner cities and emerging no-kill communities. Each partner can apply to only one Rachael Ray track per cycle.',
+    requirements: ['Best Friends Network Partner that has reached a 90% save rate', 'Program implemented within the United States', 'Request does not exceed 10% of operating budget'],
+    applyUrl: 'https://bestfriends.org/network/partner-perk/no-kill-excellence-grants'
+  },
+  {
+    id: 'g_bissell_grateful_pet',
+    provider: 'Bissell Pet Foundation',
+    name: 'Grateful Pet Grant',
+    maxAmount: '$2,500',
+    deadline: 'Rolling',
+    category: 'Veterinary & Seniors',
+    description: 'Separate from Partners for Pets — matches funding (up to $2,500) for a specific shelter or rescue pet whose medical treatment is the primary barrier standing between it and adoption.',
+    requirements: ['Partners for Pets (P4P) member organization', 'Single named pet with a defined medical barrier to adoption', 'Itemized treatment estimate'],
+    applyUrl: 'https://www.bissellpetfoundation.org/grant-guidelines-eligibility-requirements/'
+  },
+  {
+    id: 'g_banfield_vet_equipment',
+    provider: 'Banfield Foundation',
+    name: 'Veterinary Medical Equipment Grant',
+    maxAmount: '$15,000',
+    deadline: 'Rolling',
+    category: 'Veterinary & Seniors',
+    description: 'Funds essential diagnostic and medical equipment — digital x-ray, dental units, autoclaves, surgical tables — for nonprofit shelter clinics, pop-up clinics, and mobile units.',
+    requirements: ['501(c)(3) nonprofit or government animal welfare agency', 'Equipment serves owned or adoptable companion pets', 'No equipment grant awarded in the prior year'],
+    applyUrl: 'https://www.banfieldfoundation.org/Banfield-Foundation-Grant-Programs'
+  },
+  {
+    id: 'g_banfield_disaster_relief',
+    provider: 'Banfield Foundation',
+    name: 'Disaster Relief Grant',
+    maxAmount: '$10,000',
+    deadline: 'Rolling',
+    category: 'Disaster & Capital',
+    description: 'Reimburses eligible expenses nonprofit animal welfare groups and government animal agencies incur within three months of responding to a disaster or unanticipated emergency.',
+    requirements: ['Nonprofit animal welfare org or government animal services agency', 'Expenses incurred within 3 months of the disaster', 'At least one usable photo with release for Banfield\'s use'],
+    applyUrl: 'https://mvhcares.tfaforms.net/f/BFDRG'
+  },
+  {
+    id: 'g_redrover_safe_housing',
+    provider: 'RedRover',
+    name: 'Safe Escape & Safe Housing Grants',
+    maxAmount: '$60,000',
+    deadline: 'Rolling (reviewed quarterly)',
+    category: 'Disaster & Capital',
+    description: 'Safe Escape grants cover temporary pet boarding so domestic violence survivors aren\'t forced to choose between leaving and leaving their pet behind; Safe Housing grants fund on-site pet space, veterinary care, and deposits at domestic violence shelters.',
+    requirements: ['Domestic violence shelter or animal welfare partner agency', 'Advocate or case worker submits the Safe Escape application', 'Safe Housing: dedicated on-site space for client pets'],
+    applyUrl: 'https://redrover.org/SafeHousing'
+  },
+  {
+    id: 'g_laura_niles_foundation',
+    provider: 'Laura J. Niles Foundation',
+    name: 'General Grant Program',
+    maxAmount: '$50,000',
+    deadline: 'Rolling',
+    category: 'Veterinary & Seniors',
+    description: 'Supports canine health research, animal protection and adoption programs, and search-and-rescue training, with a historical emphasis on the northeastern United States (though not exclusive to it).',
+    requirements: ['501(c)(3) tax-exempt status', 'Program supports canine health, protection, or adoption', 'Online Letter of Interest submitted first'],
+    applyUrl: 'https://lauraniles.org/grant-application.html'
+  },
+  {
+    id: 'g_petfinder_quality_of_life',
+    provider: 'Petfinder Foundation',
+    name: 'Quality of Life Grants',
+    maxAmount: '$2,000',
+    deadline: 'Rolling',
+    category: 'Veterinary & Seniors',
+    description: 'A family of smaller member grants — cat/dog enrichment, KONG Toys, and general Operation Grants — covering enrichment products, training, food, vaccines, and sheltering costs beyond the Emergency Medical Grant above.',
+    requirements: ['Active Petfinder-listed organization in good standing', 'Up-to-date adoptable pet listings', 'Grant-portal profile with org documentation'],
+    applyUrl: 'https://petfinderfoundation.org/our-programs/grant-types/'
+  },
+  {
+    id: 'g_oxbow_rescue_grant',
+    provider: 'Oxbow Animal Health',
+    name: 'Rescue Grant Program',
+    maxAmount: '$25,000',
+    deadline: 'Rolling',
+    category: 'General Operations',
+    description: 'Funds operating costs, education, outreach, and capital improvements for rescues caring for small mammals and exotics — rabbits, guinea pigs, chinchillas, ferrets, rats, reptiles, and similar species. Standard dog/cat shelters only qualify for projects specific to these species.',
+    requirements: ['501(c)(3) or recognized nonprofit rescue status', 'Project specific to small mammal/exotic species', 'Outreach or impact documentation'],
+    applyUrl: 'https://www.oxbowanimalhealth.com/'
+  },
+  {
+    id: 'g_summerlee_foundation',
+    provider: 'The Summerlee Foundation',
+    name: 'Animal Protection Program',
+    maxAmount: '$50,000',
+    deadline: 'Portal closed; next LOI window TBA',
+    category: 'General Operations',
+    description: 'General-support grants for animal protection, cruelty prevention, and sheltering work nationwide, with the fewest possible strings attached. Cat-specific TNR/spay-neuter/adoption work is now directed to a separate United Spay Alliance program instead.',
+    requirements: ['501(c)(3) public charity (no individuals)', 'Animal protection is the primary organizational purpose', 'Wait 18 months between Summerlee grants'],
+    applyUrl: 'https://summerlee.org/animal-protection-program-overview/how-to-apply/'
   }
 ];
 
