@@ -1053,8 +1053,7 @@ export function RescueGrants() {
           <div className="bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border border-amber-200/50 rounded-2xl p-4 flex gap-3 text-left">
             <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div className="text-xs text-amber-950 leading-relaxed font-semibold">
-              <span className="font-extrabold block text-slate-900 mb-0.5">Verify guidelines directly at funder portals before drafting</span>
-              This directory was verified as of <span className="text-indigo-700 font-black">November 2026</span>. Deadlines, geographic jurisdictions, and allowable expenses can change unexpectedly. Always click <span className="text-emerald-800 font-bold">Apply Online</span> to confirm real-time criteria.
+              This hub was verified as of <span className="text-indigo-700 font-black">November 2026</span>. Always verify details directly at funder portals.
             </div>
           </div>
 
