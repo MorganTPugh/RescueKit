@@ -74,14 +74,14 @@ const DEFAULT_SETTINGS: PosterDesignSettings = {
 
 function ZeroHurdlesCard() {
   return (
-    <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 flex gap-3.5">
-      <div className="p-2 bg-emerald-100 text-emerald-700 h-9 w-9 rounded-xl flex items-center justify-center shrink-0">
-        <Heart className="w-5 h-5" />
+    <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex gap-3">
+      <div className="p-1.5 bg-emerald-100 text-emerald-700 h-8 w-8 rounded-xl flex items-center justify-center shrink-0">
+        <Heart className="w-4 h-4" />
       </div>
       <div>
         <h3 className="text-xs font-bold text-emerald-950">Zero hurdles, totally free & private</h3>
         <p className="text-[11px] text-emerald-800 font-medium leading-relaxed mt-0.5 font-sans">
-          Built for everyone — no sign up, no learning curve, no design skills needed. Just fill in your pet's details and create shareable flyers in minutes — whether you've been rescuing for 20 years or just fostered your first pet this week.
+          Built for everyone — no sign up, no learning curve, no design skills needed. Just fill in your pet's details and create shareable flyers in minutes.
         </p>
       </div>
     </div>
@@ -436,10 +436,10 @@ export default function App() {
 
       {/* 2. DYNAMIC WORKSPACE BODY CONTAINER */}
       {activeSection === 'posters' ? (
-        <main key="posters" className="section-enter flex-1 max-w-7xl mx-auto w-full px-4 py-6 md:py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <main key="posters" className="section-enter flex-1 max-w-7xl mx-auto w-full px-4 py-4 md:py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
           {/* SECTION HEADER BANNER */}
-          <div className="no-print col-span-full bg-gradient-to-r from-sky-50 via-blue-50/50 to-sky-50/40 border border-sky-200/70 p-6 rounded-3xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="no-print col-span-full bg-gradient-to-r from-sky-50 via-blue-50/50 to-sky-50/40 border border-sky-200/70 p-5 rounded-3xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_theme(colors.sky.100/50),_transparent_60%)] pointer-events-none" />
             <div className="relative z-10">
               <h1 className="text-[22.8px] md:text-[34.2px] font-black text-slate-900 tracking-tight flex items-center gap-2 font-fraunces">Create Adoption Flyers in Minutes</h1>
@@ -479,7 +479,7 @@ export default function App() {
           </div>
 
           {/* LEFT COLUMN: SURVEY FORM CONTROLLER (no-print) */}
-          <div className={`no-print lg:col-span-5 space-y-6 ${posterMobileTab === 'edit' ? 'block' : 'hidden lg:block'}`}>
+          <div className={`no-print lg:col-span-5 space-y-4 ${posterMobileTab === 'edit' ? 'block' : 'hidden lg:block'}`}>
 
             {/* ZERO HURDLES CALLOUT — desktop only (inside left column) */}
             <div id="quick-alert-card" className="hidden lg:block">
