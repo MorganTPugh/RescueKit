@@ -364,65 +364,106 @@ const BEST_PRACTICES_STEPS = [
     title: "1. Cover Letter & Profile",
     subtitle: "Introduction & Setup",
     short: "Signed introductory cover sheet, legal identity and tax status (EIN) verification.",
-    bestPractice: "Your Cover Letter is the funder's critical first impression. It must concisely introduce your rescue, outline how your project directly intersects the funder's stated charitable goals, state the exact requested dollar amount, and be signed by an authorized representative like the Board President. Test browser and portal compatibility right away to avoid last-minute glitches.",
-    proTip: "Address trust heads by name—never use generic greetings. Involve key stakeholders to address their needs early. Always use the same login and account profile if you have applied to this funder before to preserve your organization's historic records."
+    bullets: [
+      "Introduce your org and state your mission in 1–2 sentences.",
+      "Show how your project matches this specific funder's stated goals.",
+      "State the exact dollar amount requested, signed by an authorized rep (e.g. Board President)."
+    ],
+    proTip: "Address trust heads by name—never use generic greetings, and involve key stakeholders in reviewing the letter early."
   },
   {
     number: 2,
     title: "2. Executive Summary",
     subtitle: "The Project Summary",
     short: "Construct a condensed, high-impact synthesis of the entire proposal.",
-    bestPractice: "Reviewers utilize the Executive Summary or Abstract to rapidly filter bids. Professional grant writers advise drafting this section absolutely last after your plan is complete, keeping it highly skimmable and crystal clear. Don't feel pressured to use all the character space given—concise, complete responses are highly appreciated.",
-    proTip: "Realize the high risk of session timeout and saving drafts in online forms—always draft offline in an external editor first, then copy-paste. Highlight in bold: 1) the local rescue problem, 2) exact program methods, 3) previous results, and 4) the requested cash amount."
+    bullets: [
+      "Who you are: legal name, location, and core rescue focus.",
+      "The project: what you'll do and how many animals it impacts.",
+      "The ask: the exact dollar amount requested."
+    ],
+    proTip: "Write this section last, after your plan and budget are finalized. Highlight in bold: the problem, your method, past results, and the dollar ask."
   },
   {
     number: 3,
     title: "3. Statement of Need",
     subtitle: "The Localized Crisis",
     short: "Objective regional data and shelter statistics proving the core problem.",
-    bestPractice: "The Statement of Need defines the regional problem with authoritative regional data rather than emotional hyperbole. Secure trust by maintaining a highly objective voice, citing local intakes, municipal euthanasia rates, and direct statistical trends. Ensure all elements—from cover letter to budget—tell the same story.",
-    proTip: "Avoid weak qualifiers like 'we hope to resolve the sad crisis.' Use active verbs and establish a direct logical path: connect the local 34% puppy/kitten intake surge directly to the shortage of regional low-cost veterinary clinics, and actively listen to regional stakeholders."
+    bullets: [
+      "State the specific local problem with real numbers (intake counts, euthanasia rates, regional trends).",
+      "Avoid emotional language — let the data carry the urgency.",
+      "Connect this problem directly to the project you describe elsewhere in the proposal."
+    ],
+    proTip: "Avoid weak qualifiers like 'we hope to resolve the sad crisis.' Use active verbs and connect specific local data (e.g. a 34% intake surge) directly to the shortage you're solving."
   },
   {
     number: 4,
     title: "4. Plan of Work & Timeline",
     subtitle: "Operations & Timeline",
     short: "Tactical workflows, staff responsibilities, and monthly chronological milestones.",
-    bestPractice: "Your Plan of Work outlines your specific methods, showing who coordinates each step, when milestones occur, and where custody shifts. Set a clear timeline for proposal development and submission, including tasks and assignments for other staff whose input and knowledge you will need.",
-    proTip: "Review character restrictions of the online portal. Format with readable simple bullets, spacing, and blank lines. Limit abbreviations and don't skimp on proper punctuation to ensure tired reviewers can easily digest your timeline at a glance."
+    bullets: [
+      "List concrete tasks: who does what, and when each milestone happens.",
+      "Break the work into phases (e.g. Months 1–3, 4–10, 11–12).",
+      "Name any partners (vets, trainers) and their specific role in the timeline."
+    ],
+    proTip: "Use simple bullets, spacing, and blank lines so a tired reviewer can scan your timeline at a glance. Don't skimp on punctuation."
   },
   {
     number: 5,
     title: "5. Org Qualifications",
     subtitle: "Capability & Background",
     short: "Proof of organizational leadership, board oversight, and past performance.",
-    bestPractice: "Qualifications demonstrate that your rescue is the absolute best candidate to execute this grant. Detail past performance achievements, strong board governance, active volunteer databases, and existing physical infrastructure. Develop modular 'boiler plate' narratives that can be easily modified to save time.",
-    proTip: "Write in a confident, active tone (e.g., 'Grateful Paws operates 45 active foster locations'). Never self-edit: find a colleague or peer reviewer who can critically review your work and compare it directly to the grantmaker's guidelines."
+    bullets: [
+      "Cite concrete past results (animals placed, years operating, success rate).",
+      "Describe your board, staff, and volunteer infrastructure.",
+      "Name any existing partnerships (vets, shelters) that support this project."
+    ],
+    proTip: "Write in a confident, active tone (e.g., 'Grateful Paws operates 45 active foster locations'). Have a colleague compare your draft directly against the grantmaker's guidelines before you submit."
   },
   {
     number: 6,
     title: "6. Budget & Narrative",
     subtitle: "Transparent Math",
     short: "Itemized program expenditures and explicit text justifications.",
-    bestPractice: "Your budget arithmetic must be 100% consistent with the plan of work narrative. Funder boards look for a rigorous, itemized cost structure—ensuring every proposed program expense is explicitly justified. If a template is provided for any part of the application, such as the funder's budget format, always use it.",
-    proTip: "Double or triple check your budget math! If your numbers do not add up, your application may not be considered. Explain your expenses clearly in a way that promotes basic cost principles under OMB guidelines: ensuring they are reasonable, prudent, and allowable."
+    bullets: [
+      "Itemize every cost — line by line, not lump sums.",
+      "Make sure the total matches your Executive Summary's dollar ask exactly.",
+      "Use the funder's own budget template or format if one is provided."
+    ],
+    proTip: "Double- and triple-check your math. Explain each line in plain terms — 'reasonable, prudent, and allowable' is the standard funders use."
   },
   {
     number: 7,
     title: "7. Performance KPIs",
     subtitle: "Measurable Outcomes",
     short: "Quantitative process metrics and qualitative community success markers.",
-    bestPractice: "Performance evaluations must map directly back to your initial statement of need. Connect process metrics (animals sterilized) clearly with outcome-oriented results (longterm municipal shelter intake reduction). Confirm all elements of the application tell the exact same story.",
-    proTip: "Specify the exact tracking instruments (e.g., Kennel Connection or Shelterluv database logs), reporting intervals, and final audit checkpoints. This demonstrates that you maintain complete programmatic accountability from day one."
+    bullets: [
+      "Define one process metric (e.g. animals sterilized) and one outcome metric (e.g. intake reduction).",
+      "Name the exact tracking tool you'll use (e.g. Shelterluv) and how often you'll report.",
+      "Make sure these numbers tie directly back to the problem in your Statement of Need."
+    ],
+    proTip: "Specify your reporting intervals and final audit checkpoints up front — it shows funders you'll stay accountable after the check clears."
   },
   {
     number: 8,
     title: "8. Project Sustainability",
     subtitle: "Future Continuity Plan",
     short: "Roadmap to maintain programmatic momentum once grant funding is spent.",
-    bestPractice: "Funder trustees prioritize projects that maintain programmatic momentum after the initial grant funds are spent. Proactively clarify diversified financial pipelines to assure long-term project viability, maintaining continuous stakeholder involvement.",
-    proTip: "Address sustainability head-on by detailing three specific future sources: monthly recurring micro-donor circles, nominal safety-net adoption fee write-backs, and municipal programmatic co-funding contract strategies. If you forget your funder account details, request a recovery instead of duplicates."
+    bullets: [
+      "Name 2–3 concrete funding sources that continue after this grant ends.",
+      "Show how stakeholders (donors, volunteers, municipal partners) stay engaged long-term.",
+      "Avoid vague promises — give specific numbers or program names."
+    ],
+    proTip: "Detail specific sources: recurring monthly donors, adoption-fee write-backs, and municipal co-funding — not just 'we'll keep fundraising.'"
   }
+];
+
+// Cross-cutting portal/account warnings that used to repeat inside individual
+// sections above — consolidated once so they're read before writing starts.
+const BEFORE_YOU_WRITE_TIPS = [
+  "Test your browser and the funder's portal early — don't discover a compatibility issue the day it's due.",
+  "Grant portals often time out. Draft offline in a document first, then copy-paste your answers in.",
+  "Check the portal's character limits before you start writing a section, so you don't have to cut content later.",
+  "Reuse the same login if you've applied to this funder before — it keeps your org's history in one place. Use \"Forgot Password\" rather than creating a duplicate account."
 ];
 
 // Human-friendly labels + one-liner for each step
@@ -469,30 +510,34 @@ OFFICIAL GRANTEE IDENTIFICATION LIST:
 - Serviced Areas / Jurisdiction: [Geographic Counties Serviced]
 
 II. EXECUTIVE SUMMARY (THE PROJECT SUMMARY)
-[State your organization's legal name, primary rescue mission, target geographic scope, founding year, the primary objective of your project, and how this requested funding provides a direct solution.]
+[Legal Non-Profit Name] is a [Year]-founded 501(c)(3) rescue serving [City/State Served]. To address [specific local problem], we are requesting $[Total Cash Request] to [specific project action — e.g. fund 50 spay/neuter surgeries] over the next [X] months, directly impacting [X] animals.
 
 III. STATEMENT OF NEED (THE LOCALIZED CRISIS)
-[Describe the precise localized crisis your rescue is trying to fix. Back up this necessity mathematically with localized data and shelter stats. Do not just say 'animals are in need'—demonstrate regional trends such as high seasonal surrender spikes, breed-specific regional abandonments, or municipal veterinary backlogs.]
+Our service area is facing [specific local crisis — e.g. a surge in surrendered kittens]. In the past [timeframe], [data source — e.g. municipal shelter records] show [specific statistic — e.g. a 34% increase in intakes] in [specific zip codes or neighborhoods]. Without [your intervention], we expect [concrete consequence — e.g. overwhelmed foster capacity] by [date or season].
 
 IV. PLAN OF WORK & TIMELINE (OPERATIONS TIMELINE)
-[Detail your concrete operations plan. Who does what, when, where, and how? Break down work into tactical tasks: field trapping or humanely rescuing animals, initial intake procedures, dedicated partner veterinary surgeries, foster placements, and digital family matches with monthly milestones.]
+Our [X]-month plan has [number] phases:
+- Phase 1 ([Months X-Y]): [specific task].
+- Phase 2 ([Months X-Y]): [specific task].
+- Phase 3 ([Months X-Y]): [specific task].
+[Partner organization or vet name] will handle [specific role — e.g. surgeries].
 
 V. ORGANIZATIONAL BACKGROUND & CAPABILITY (LEADERSHIP BACKGROUND)
-[Provide concrete support of your team's background, track record, active volunteer foster household count, physical resources/vehicles, and previous programmatic metrics to show you have the infrastructure to execute this project.]
+[Legal Non-Profit Name] maintains [number] active foster homes and a [number]-member board with [number] years of combined experience. Since [Year], we have [specific past result — e.g. sterilized 420 animals / placed 650 pets]. Our partnership with [partner name] gives us [specific advantage — e.g. discounted veterinary rates].
 
 VI. LINE-ITEM BUDGET & NARRATIVE (THE MATH)
 - [Budget Allocation 1 - Dedicated Veterinary Care / Surgery Costs]: $ [Amount] (~60% recommended)
 - [Budget Allocation 2 - Vital Medical Supplies / Sanitization Gear]: $ [Amount] (~25% recommended)
 - [Budget Allocation 3 - Localized Volunteer Travel / Printing]: $ [Amount] (~15% recommended)
-- TOTAL DIRECT BUDGET NARRATIVE: [Add brief math summary explaining negotiated bulk veterinary surgeon agreements and supply expenses.]
+- TOTAL DIRECT BUDGET NARRATIVE: [Funder or vendor name] offers a rate of $[Amount] per [unit — e.g. surgery]. This $[Total Cash Request] grant covers [specific scope] for [number] animals over [timeframe].
 
 VII. EVALUATION & MEASURABLE KPIs (KPI MARKERS)
-- Process KPI Metric 1: e.g., Specifically trap/sterilize/treat exactly [Target Pets] community animals.
-- Outcome KPI Metric 2: e.g., Coordinate a [Target %] percentage reduction in municipal intakes or feline drop-offs.
-- Evaluation Log: e.g., [Specify shelter management software used, like Shelterluv, and reporting intervals.]
+- Process KPI Metric 1: Trap/sterilize/treat exactly [Target Pets] community animals.
+- Outcome KPI Metric 2: Coordinate a [Target %] percentage reduction in municipal intakes or feline drop-offs.
+- Evaluation Log: [Shelter management software used — e.g. Shelterluv] and [reporting interval].
 
 VIII. FUTURE FUNDING & SUSTAINABILITY (LONG-TERM PLAN)
-[Construct a realistic sustainability plan outlining how this program preserves its operational momentum once these requested grant funds are spent. Mention recurring monthly donation systems, adoption fee reinvestments, local corporate sponsors, and municipal animal welfare budget pipelines.]
+After this grant ends, the program continues through [funding source 1 — e.g. monthly donor program], [funding source 2 — e.g. adoption-fee reinvestment], and [funding source 3 — e.g. municipal co-funding]. We project [specific number or outcome] by [date].
 
 IX. BOARD CONCLUSION & AUTHORIZED CONTACT
 - Signature Representative:
@@ -592,30 +637,34 @@ OFFICIAL GRANTEE IDENTIFICATION LIST:
 - Serviced Areas / Jurisdiction: [Geographic Counties Serviced]`,
 
   `II. EXECUTIVE SUMMARY (THE PROJECT SUMMARY)
-[State your organization's legal name, primary rescue mission, the targeted geographic scope, founding year, the primary objective of your project, and how this requested funding provides a direct solution.]`,
+[Legal Non-Profit Name] is a [Year]-founded 501(c)(3) rescue serving [City/State Served]. To address [specific local problem], we are requesting $[Total Cash Request] to [specific project action — e.g. fund 50 spay/neuter surgeries] over the next [X] months, directly impacting [X] animals.`,
 
   `III. STATEMENT OF NEED (THE LOCALIZED CRISIS)
-[Describe the precise localized crisis your rescue is trying to fix. Back up this necessity mathematically with localized data and shelter stats. Do not just say 'animals are in need'—demonstrate regional trends such as high seasonal surrender spikes, breed-specific regional abandonments, or municipal veterinary backlogs.]`,
+Our service area is facing [specific local crisis — e.g. a surge in surrendered kittens]. In the past [timeframe], [data source — e.g. municipal shelter records] show [specific statistic — e.g. a 34% increase in intakes] in [specific zip codes or neighborhoods]. Without [your intervention], we expect [concrete consequence — e.g. overwhelmed foster capacity] by [date or season].`,
 
   `IV. PLAN OF WORK & TIMELINE (OPERATIONS TIMELINE)
-[Detail your concrete operations plan. Who does what, when, where, and how? Break down work into tactical tasks: field trapping or humanely rescuing animals, initial intake procedures, dedicated partner veterinary surgeries, foster placements, and digital family matches with monthly milestones.]`,
+Our [X]-month plan has [number] phases:
+- Phase 1 ([Months X-Y]): [specific task].
+- Phase 2 ([Months X-Y]): [specific task].
+- Phase 3 ([Months X-Y]): [specific task].
+[Partner organization or vet name] will handle [specific role — e.g. surgeries].`,
 
   `V. ORGANIZATIONAL BACKGROUND & CAPABILITY (LEADERSHIP BACKGROUND)
-[Provide concrete support of your team's background, track record, active volunteer foster household count, physical resources/vehicles, and previous programmatic metrics to show you have the infrastructure to execute this project.]`,
+[Legal Non-Profit Name] maintains [number] active foster homes and a [number]-member board with [number] years of combined experience. Since [Year], we have [specific past result — e.g. sterilized 420 animals / placed 650 pets]. Our partnership with [partner name] gives us [specific advantage — e.g. discounted veterinary rates].`,
 
   `VI. LINE-ITEM BUDGET & NARRATIVE (THE MATH)
 - [Budget Allocation 1 - Dedicated Veterinary Care / Surgery Costs]: $ [Amount] (~60% recommended)
 - [Budget Allocation 2 - Vital Medical Supplies / Sanitization Gear]: $ [Amount] (~25% recommended)
 - [Budget Allocation 3 - Localized Volunteer Travel / Printing]: $ [Amount] (~15% recommended)
-- TOTAL DIRECT BUDGET NARRATIVE: [Add brief math summary explaining negotiated bulk veterinary surgeon agreements and supply expenses.]`,
+- TOTAL DIRECT BUDGET NARRATIVE: [Funder or vendor name] offers a rate of $[Amount] per [unit — e.g. surgery]. This $[Total Cash Request] grant covers [specific scope] for [number] animals over [timeframe].`,
 
   `VII. EVALUATION & MEASURABLE KPIs (KPI MARKERS)
-- Process KPI Metric 1: e.g., Specifically trap/sterilize/treat exactly [Target Pets] community animals.
-- Outcome KPI Metric 2: e.g., Coordinate a [Target %] percentage reduction in municipal intakes or feline drop-offs.
-- Evaluation Log: e.g., [Specify shelter management software used, like Shelterluv, and reporting intervals.]`,
+- Process KPI Metric 1: Trap/sterilize/treat exactly [Target Pets] community animals.
+- Outcome KPI Metric 2: Coordinate a [Target %] percentage reduction in municipal intakes or feline drop-offs.
+- Evaluation Log: [Shelter management software used — e.g. Shelterluv] and [reporting interval].`,
 
   `VIII. FUTURE FUNDING & SUSTAINABILITY (LONG-TERM PLAN)
-[Construct a realistic sustainability plan outlining how this program preserves its operational momentum once these requested grant funds are spent. Mention recurring monthly donation systems, adoption fee reinvestments, local corporate sponsors, and municipal animal welfare budget pipelines.]`
+After this grant ends, the program continues through [funding source 1 — e.g. monthly donor program], [funding source 2 — e.g. adoption-fee reinvestment], and [funding source 3 — e.g. municipal co-funding]. We project [specific number or outcome] by [date].`
 ];
 
 const SAMPLE_SECTIONS = [
@@ -725,6 +774,16 @@ export function RescueGrants() {
     }
   });
 
+  // Rescue Branding saved on the Rescue Forms page (org name, email, phone) —
+  // read once so the Writing Guide can auto-fill the same contact details
+  // into its templates instead of asking for them a second time.
+  const [formsBranding] = useState(() => {
+    try {
+      const saved = localStorage.getItem('rescuekit_rescue_branding');
+      return saved ? JSON.parse(saved) : {};
+    } catch { return {}; }
+  });
+
   // TRACKED GRANTS STATE
   interface TrackedGrant {
     id: string;
@@ -771,6 +830,29 @@ export function RescueGrants() {
 
   const toggleGrantDetails = (id: string) => {
     setExpandedGrants(prev => prev.includes(id) ? prev.filter(g => g !== id) : [...prev, id]);
+  };
+
+  // Replace known identity/contact bracket tokens with saved org details —
+  // never touches project-specific brackets (amounts, dates, metrics), which
+  // only the applicant can fill in.
+  const BRANDING_TOKEN_MAP: [string[], string][] = [
+    [['[Legal Non-Profit Name]', '[Grantee Non-Profit Name]'], orgDetails.legalName],
+    [['[EIN Number]', '[Tax ID]'], orgDetails.ein],
+    [['[Year]'], orgDetails.foundedYear],
+    [['[City/State Served]', '[Geographic Counties Serviced]'], orgDetails.geographicScope],
+    [['[Contact Email]'], formsBranding.rescueEmail || ''],
+    [['[Contact Telephone]'], formsBranding.rescuePhone || ''],
+  ];
+  const hasAnyBrandingSaved = BRANDING_TOKEN_MAP.some(([, value]) => value && value.trim());
+  const fillBrandingTokens = (text: string): string => {
+    let filled = text;
+    for (const [tokens, value] of BRANDING_TOKEN_MAP) {
+      if (!value || !value.trim()) continue;
+      for (const token of tokens) {
+        filled = filled.split(token).join(value.trim());
+      }
+    }
+    return filled;
   };
 
   const toggleStep = (idx: number) => {
@@ -955,11 +1037,25 @@ export function RescueGrants() {
             </div>
           </div>
 
+          {/* BEFORE YOU START WRITING — consolidated portal/account tips, read once instead of repeated per-section */}
+          <div className="bg-amber-50 border border-amber-200/70 rounded-2xl p-4 mb-1">
+            <h3 className="text-[11px] font-black uppercase tracking-wider text-amber-800 mb-2">Before you start writing</h3>
+            <ul className="space-y-1.5">
+              {BEFORE_YOU_WRITE_TIPS.map((tip, i) => (
+                <li key={i} className="text-[12px] text-amber-950/80 font-medium leading-relaxed flex gap-2">
+                  <span className="text-amber-500 font-black shrink-0">•</span>
+                  <span>{tip}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Accordion steps */}
           {BEST_PRACTICES_STEPS.map((step, idx) => {
             const meta = STEP_META[idx];
             const isOpen = openSteps.includes(idx);
-            const sectionText = outlineMode === 'outline' ? OUTLINE_SECTIONS[idx] : SAMPLE_SECTIONS[idx];
+            const rawSectionText = outlineMode === 'outline' ? OUTLINE_SECTIONS[idx] : SAMPLE_SECTIONS[idx];
+            const sectionText = outlineMode === 'outline' ? fillBrandingTokens(rawSectionText) : rawSectionText;
             const copyKey = `step_${idx}`;
 
             return (
@@ -1000,9 +1096,14 @@ export function RescueGrants() {
                       <span className="text-[11px] font-black uppercase tracking-wider text-indigo-500 flex items-center gap-1.5 mb-2">
                         <FileText className="w-3.5 h-3.5" /> What to write here
                       </span>
-                      <p className="text-[13px] text-slate-700 font-medium leading-relaxed">
-                        {step.bestPractice}
-                      </p>
+                      <ul className="space-y-1.5">
+                        {step.bullets.map((bullet, bi) => (
+                          <li key={bi} className="text-[13px] text-slate-700 font-medium leading-relaxed flex gap-2">
+                            <span className="text-indigo-400 font-black shrink-0">•</span>
+                            <span>{bullet}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
 
                     {/* Pro tip */}
@@ -1015,9 +1116,12 @@ export function RescueGrants() {
 
                     {/* Template text */}
                     <div>
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-400">
+                      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                           {outlineMode === 'outline' ? 'Template text for this section' : 'Real example for this section'}
+                          {outlineMode === 'outline' && hasAnyBrandingSaved && (
+                            <span className="normal-case font-bold text-emerald-600">· auto-filled from your saved org details</span>
+                          )}
                         </span>
                         <div className="flex items-center gap-1.5">
                           <button
@@ -1033,11 +1137,9 @@ export function RescueGrants() {
                           </button>
                         </div>
                       </div>
-                      <textarea
-                        readOnly
-                        value={sectionText}
-                        className="w-full h-36 p-3.5 rounded-xl border border-slate-100 bg-slate-50 text-[12px] font-mono text-slate-600 leading-relaxed resize-none focus:outline-none select-text"
-                      />
+                      <pre className="w-full p-3.5 rounded-xl border border-slate-100 bg-slate-50 text-[12px] font-mono text-slate-600 leading-relaxed whitespace-pre-wrap break-words select-text m-0">
+                        {sectionText}
+                      </pre>
                     </div>
 
                   </div>
@@ -1054,7 +1156,7 @@ export function RescueGrants() {
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => handleCopy(outlineMode === 'outline' ? OUTLINE_SKELETON : SAMPLE_COMPLETED_PROPOSAL, 'full_proposal')}
+                onClick={() => handleCopy(outlineMode === 'outline' ? fillBrandingTokens(OUTLINE_SKELETON) : SAMPLE_COMPLETED_PROPOSAL, 'full_proposal')}
                 className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black transition-all cursor-pointer ${
                   copiedField === 'full_proposal'
                     ? 'bg-emerald-600 text-white'
@@ -1067,7 +1169,7 @@ export function RescueGrants() {
                 type="button"
                 disabled={isGeneratingDocx}
                 onClick={() => handleDocxDownload(
-                  outlineMode === 'outline' ? OUTLINE_SKELETON : SAMPLE_COMPLETED_PROPOSAL,
+                  outlineMode === 'outline' ? fillBrandingTokens(OUTLINE_SKELETON) : SAMPLE_COMPLETED_PROPOSAL,
                   outlineMode === 'outline' ? 'proposal_blank_template.docx' : 'proposal_real_example.docx'
                 )}
                 className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black bg-white border border-slate-200 hover:border-indigo-200 text-indigo-700 transition-all cursor-pointer disabled:opacity-60 disabled:cursor-wait"
